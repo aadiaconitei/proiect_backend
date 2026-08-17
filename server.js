@@ -32,7 +32,7 @@ const corsOptions = {
     optionsSuccessStatus: 204,
     methods: ["GET", "POST", "PUT", "DELETE"],
 };
-
+const app = express();
 app.use(cors(corsOptions));
 const clothesRoutes = require("./routes/clothesRoutes");
 const authRoutes = require("./routes/authRoutes");
@@ -40,7 +40,7 @@ const usersRoutes = require("./routes/usersRoutes");
 const ordersRoutes = require("./routes/ordersRoutes");
 const errorHandler = require("./middleware/errorHandler");
 
-const app = express();
+
 const port = process.env.PORT || 3000;
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
