@@ -34,6 +34,7 @@ const corsOptions = {
 };
 const app = express();
 app.use(cors(corsOptions));
+console.log("CORS allowed origins:", allowedOrigins);
 const clothesRoutes = require("./routes/clothesRoutes");
 const authRoutes = require("./routes/authRoutes");
 const usersRoutes = require("./routes/usersRoutes");
