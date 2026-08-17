@@ -4,17 +4,6 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 
-const clothesRoutes = require("./routes/clothesRoutes");
-const authRoutes = require("./routes/authRoutes");
-const usersRoutes = require("./routes/usersRoutes");
-const ordersRoutes = require("./routes/ordersRoutes");
-const errorHandler = require("./middleware/errorHandler");
-
-const app = express();
-const port = process.env.PORT || 3000;
-
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-
 const allowedOrigins = (process.env.CORS_ORIGINS || "")
     .split(",")
     .map((origin) => origin.trim())
@@ -45,6 +34,17 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
+const clothesRoutes = require("./routes/clothesRoutes");
+const authRoutes = require("./routes/authRoutes");
+const usersRoutes = require("./routes/usersRoutes");
+const ordersRoutes = require("./routes/ordersRoutes");
+const errorHandler = require("./middleware/errorHandler");
+
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 app.use(express.json({ limit: "5mb" }));
 
 app.use("/clothes", clothesRoutes);
